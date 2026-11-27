@@ -1,0 +1,1 @@
+export type ArchiveType = 'zip' | '7z';

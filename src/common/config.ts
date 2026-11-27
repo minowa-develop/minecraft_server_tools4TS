@@ -1,0 +1,24 @@
+import fs from "fs";
+import YAML from "yaml";
+import { ArchiveType } from "../core/type.js";
+
+const DEFAULT_CONFIG_PATH = `${process.cwd()}/config.yml`;
+
+export interface Config{
+  defaultServer: string;
+  backupPath: string;
+  javaPath: string | null;
+  archiveType: ArchiveType;
+  bedrockServerUrl: ServerUrl;
+  javaServerUrl: ServerUrl;
+}
+
+interface ServerUrl {
+  win: string;
+  linux: string;
+}
+
+export function readConfig(configPath: string=DEFAULT_CONFIG_PATH): Config {
+  const text = fs.readFileSync(configPath, "utf8");
+  return YAML.parse(text) as Config;
+}
