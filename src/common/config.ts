@@ -2,10 +2,11 @@ import fs from "fs";
 import YAML from "yaml";
 import { ArchiveType } from "../core/type.js";
 
-const DEFAULT_CONFIG_PATH = `${process.cwd()}/config.yml`;
+const DEFAULT_CONFIG_PATH = `${process.cwd()}/config.yaml`;
 
 export interface Config{
   defaultServer: string;
+  serverPath: string;
   backupPath: string;
   javaPath: string | null;
   archiveType: ArchiveType;

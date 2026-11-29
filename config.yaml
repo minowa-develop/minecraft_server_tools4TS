@@ -1,13 +1,12 @@
-config: 
-  defaultServer: "test"
-  serverPath: "/usr/local/minecraft_server_tools4RHEL/servers/"
-  backupPath: "/usr/local/minecraft_server_tools4RHEL/backup_data/"
-  #javaPath: "/usr/local/java/jdk-17.0.7+7/bin/java"
-  archiveType: "zip"
-  # server module url
-  bedrockServerURL:
-    win: ""
-    linux: "https://minecraft.azureedge.net/bin-linux/bedrock-server-1.19.83.01.zip"
-  javaServerUrl: 
-    win: ""
-    linux:  "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar"
+defaultServer: "test"
+serverPath: "/usr/local/minecraft_server_tools4RHEL/servers/"
+backupPath: "/usr/local/minecraft_server_tools4RHEL/backup_data/"
+#javaPath: "/usr/local/java/jdk-17.0.7+7/bin/java"
+archiveType: "zip"
+# server module url
+bedrockServerURL:
+  win: ""
+  linux: "https://minecraft.azureedge.net/bin-linux/bedrock-server-1.19.83.01.zip"
+javaServerUrl: 
+  win: ""
+  linux:  "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar"

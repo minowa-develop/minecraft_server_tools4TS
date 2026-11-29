@@ -3,6 +3,8 @@ import fs from "fs";
 import { ExitCode } from "../../common/error-code.js";
 
 export async function download(url: string, deployPath: string): Promise<ExitCode> {
+  console.debug(`url: ${url}`)
+  console.debug(`deployPath: ${deployPath}`)
   fs.mkdirSync(deployPath, {
     recursive: true,
   });

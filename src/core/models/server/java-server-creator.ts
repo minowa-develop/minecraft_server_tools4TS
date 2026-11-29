@@ -12,7 +12,7 @@ function makeServerCreator(serverPath: string, moduleUrl: string): ExitCode {
 
   fs.mkdirSync(serverPath, { recursive: true });
 
-  await download(moduleUrl, serverPath);
+  download(moduleUrl, serverPath);
 
   fs.writeFileSync(
     path.join(serverPath, "eula.txt"),
