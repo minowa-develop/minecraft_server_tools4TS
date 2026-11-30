@@ -16,6 +16,7 @@
     "typescript": "^5.4.0"
   },
   "dependencies": {
+    "adm-zip": "^0.6.1",
     "yaml": "^2.9.1"
   }
 }

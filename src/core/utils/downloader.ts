@@ -2,9 +2,10 @@ import path from "path";
 import fs from "fs";
 import { ExitCode } from "../../common/error-code.js";
 
-export async function download(url: string, deployPath: string): Promise<ExitCode> {
-  console.debug(`url: ${url}`)
-  console.debug(`deployPath: ${deployPath}`)
+export async function download(url: string, deployPath: string, filename?: string): Promise<ExitCode> {
+  console.log(`url: ${url}`)
+  console.log(`deployPath: ${deployPath}`)
+  console.log(`filename: ${filename}`)
   fs.mkdirSync(deployPath, {
     recursive: true,
   });
@@ -15,15 +16,19 @@ export async function download(url: string, deployPath: string): Promise<ExitCod
       console.error("download failed");
       return ExitCode.ERROR;
     }
-  
-    const filename = path.basename(
-      new URL(url).pathname
-    );
+
+    if(filename == undefined){
+      filename = path.basename(
+        new URL(url).pathname
+      );
+    } 
   
     const buffer = Buffer.from(
       await response.arrayBuffer()
     );
 
+    console.log(`write: ${filename}`)
+    console.log(`write full: ${path.join(deployPath, filename)}`)
     fs.writeFileSync(
       path.join(deployPath, filename),
       buffer

@@ -4,10 +4,10 @@ import { Server } from "./server.js";
 import { ExitCode } from "../../../common/error-code.js";
 import { download } from "../../utils/downloader.js";
 
-function makeServerCreator(serverPath: string, moduleUrl: string): ExitCode {
+function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitCode> {
   if (fs.existsSync(serverPath)) {
     console.error("server already exists");
-    return ExitCode.ERROR;
+    return Promise.resolve(ExitCode.ERROR);
   }
 
   fs.mkdirSync(serverPath, { recursive: true });
@@ -18,15 +18,15 @@ function makeServerCreator(serverPath: string, moduleUrl: string): ExitCode {
     path.join(serverPath, "eula.txt"),
     "eula=true\n"
   );
-  return ExitCode.SUCCESS;
+  return Promise.resolve(ExitCode.SUCCESS);
 } 
 
-function makeServerStarter(serverPath: string): ExitCode {
+function makeServerStarter(serverPath: string): Promise<ExitCode> {
   // if [ -e $path  ]
   // mkdir "$path"
   // curl "$JAVA_SERVER_URL" -OL
   // echo "eula=true" > eula.txt
-  return 1;
+  return Promise.resolve(ExitCode.ERROR);
 } 
 
 export function makeJavaServer(): Server {
