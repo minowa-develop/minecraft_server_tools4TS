@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { Server } from "./server.js";
+import { Server, Starter } from "./server.js";
 import { ExitCode } from "../../../common/error-code.js";
 import { download } from "../../utils/downloader.js";
+import { spawn } from "node:child_process";
 
 function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitCode> {
   if (fs.existsSync(serverPath)) {
@@ -21,17 +22,39 @@ function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitC
   return Promise.resolve(ExitCode.SUCCESS);
 } 
 
-function makeServerStarter(serverPath: string): Promise<ExitCode> {
-  // if [ -e $path  ]
-  // mkdir "$path"
-  // curl "$JAVA_SERVER_URL" -OL
-  // echo "eula=true" > eula.txt
-  return Promise.resolve(ExitCode.ERROR);
-} 
+function makeServerStarter(javaPath?: string): Starter {
+    return async (serverPath: string): Promise<ExitCode> => {
+        const java = javaPath ?? "java";
 
-export function makeJavaServer(): Server {
+        const serverProcess = spawn(
+            java,
+            [
+                "-Xmx1024M",
+                "-Xms1024M",
+                "-jar",
+                "server.jar",
+                "nogui",
+            ],
+            {
+                cwd: serverPath,
+            }
+        );
+
+        serverProcess.stdout.on("data", (data) => {
+            console.log(data.toString());
+        });
+
+        serverProcess.stderr.on("data", (data) => {
+            console.error(data.toString());
+        });
+
+        return ExitCode.SUCCESS;
+    };
+}
+
+export function makeJavaServer(javaPath?: string): Server {
   return {
-    start: makeServerStarter,
+    start: makeServerStarter(javaPath),
     create: makeServerCreator,
   }
 }

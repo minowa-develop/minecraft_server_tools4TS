@@ -1,12 +1,11 @@
 defaultServer: "test"
 serverPath: "/usr/local/minecraft_server_tools4RHEL/servers/"
 backupPath: "/usr/local/minecraft_server_tools4RHEL/backup_data/"
-#javaPath: "/usr/local/java/jdk-17.0.7+7/bin/java"
+javaPath: "C:/Users/mihana/Downloads/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2/jdk-25.0.5.1+2/bin/java"
 archiveType: "zip"
 # server module url
 bedrockServerUrl:
   win: ""
   linux: "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.26.66.1.zip"
-javaServerUrl: 
-  win: ""
-  linux:  "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar"
+javaServerUrl: "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar"
+javamanfest: https://launchermeta.mojang.com/mc/game/version_manifest.json

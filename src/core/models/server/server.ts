@@ -1,6 +1,8 @@
 import { ExitCode } from "../../../common/error-code.js";
 
 export interface Server {
-  start: (serverPath: string) => Promise<ExitCode>;
+  start: Starter;
   create: (serverPath: string, moduleUrl: string) => Promise<ExitCode>;
 }
+
+export type Starter = (serverPath: string) => Promise<ExitCode>;

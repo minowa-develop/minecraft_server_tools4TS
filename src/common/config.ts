@@ -8,10 +8,10 @@ export interface Config{
   defaultServer: string;
   serverPath: string;
   backupPath: string;
-  javaPath: string | null;
+  javaPath: string | undefined;
   archiveType: ArchiveType;
   bedrockServerUrl: ServerUrl;
-  javaServerUrl: ServerUrl;
+  javaServerUrl: string;
 }
 
 interface ServerUrl {
