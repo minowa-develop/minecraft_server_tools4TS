@@ -8,6 +8,6 @@ config.serverPath = `${process.cwd()}/dev/servers`
 // const test = makeBedrockServer();
 // test.create(`${config.serverPath}/test`, config.bedrockServerUrl.linux)
 
-const test = makeJavaServer(config.javaPath);
-// test.create(config.serverPath, config.javaServerUrl)
-test.start(config.serverPath)
+const test = makeBedrockServer();
+// await test.create(config.serverPath, config.bedrockServerUrl.win)
+await test.start(config.serverPath)

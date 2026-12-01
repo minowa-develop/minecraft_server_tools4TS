@@ -23,33 +23,33 @@ function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitC
 } 
 
 function makeServerStarter(javaPath?: string): Starter {
-    return async (serverPath: string): Promise<ExitCode> => {
-        const java = javaPath ?? "java";
+  return async (serverPath: string): Promise<ExitCode> => {
+    const java = javaPath ?? "java";
 
-        const serverProcess = spawn(
-            java,
-            [
-                "-Xmx1024M",
-                "-Xms1024M",
-                "-jar",
-                "server.jar",
-                "nogui",
-            ],
-            {
-                cwd: serverPath,
-            }
-        );
+    const serverProcess = spawn(
+      java,
+      [
+        "-Xmx1024M",
+        "-Xms1024M",
+        "-jar",
+        "server.jar",
+        "nogui",
+      ],
+      {
+        cwd: serverPath,
+      }
+    );
 
-        serverProcess.stdout.on("data", (data) => {
-            console.log(data.toString());
-        });
+    serverProcess.stdout.on("data", (data) => {
+      console.log(data.toString());
+    });
 
-        serverProcess.stderr.on("data", (data) => {
-            console.error(data.toString());
-        });
+    serverProcess.stderr.on("data", (data) => {
+      console.error(data.toString());
+    });
 
-        return ExitCode.SUCCESS;
-    };
+    return ExitCode.SUCCESS;
+  };
 }
 
 export function makeJavaServer(javaPath?: string): Server {

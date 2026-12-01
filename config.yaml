@@ -5,7 +5,7 @@ javaPath: "C:/Users/mihana/Downloads/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1
 archiveType: "zip"
 # server module url
 bedrockServerUrl:
-  win: ""
+  win: "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.66.1.zip"
   linux: "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.26.66.1.zip"
 javaServerUrl: "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar"
 javamanfest: https://launchermeta.mojang.com/mc/game/version_manifest.json

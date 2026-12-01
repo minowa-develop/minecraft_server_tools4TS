@@ -4,6 +4,7 @@ import { Server } from "./server.js";
 import { ExitCode } from "../../../common/error-code.js";
 import { download } from "../../utils/downloader.js";
 import path from "node:path";
+import { spawn } from "node:child_process";
 
 async function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitCode> {
   if (fs.existsSync(serverPath)) {
@@ -26,12 +27,28 @@ async function makeServerCreator(serverPath: string, moduleUrl: string): Promise
 } 
 
 function makeServerStarter(serverPath: string): Promise<ExitCode> {
-  // if [ -e $path  ]
-  // mkdir "$path"
-  // curl "$JAVA_SERVER_URL" -OL
-  // echo "eula=true" > eula.txt
-  return Promise.resolve(1);
-} 
+  const serverProcess = spawn(
+    "./bedrock_server",
+    [],
+    {
+      cwd: serverPath,
+      env: {
+        ...process.env,
+        LD_LIBRARY_PATH: ".",
+      },
+    }
+  );
+
+  serverProcess.stdout.on("data", (data) => {
+    console.log(data.toString());
+  });
+
+  serverProcess.stderr.on("data", (data) => {
+    console.error(data.toString());
+  });
+
+  return Promise.resolve(ExitCode.SUCCESS);
+}
 
 export function makeBedrockServer(): Server {
   return {
