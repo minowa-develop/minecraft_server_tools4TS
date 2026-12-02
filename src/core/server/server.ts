@@ -1,4 +1,4 @@
-import { ExitCode } from "../../../common/error-code.js";
+import { ExitCode } from "../../common/error-code.js";
 
 export interface Server {
   start: Starter;

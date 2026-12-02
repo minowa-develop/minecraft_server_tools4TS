@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Server, Starter } from "./server.js";
-import { ExitCode } from "../../../common/error-code.js";
-import { download } from "../../utils/downloader.js";
+import { ExitCode } from "../../common/error-code.js";
+import { download } from "../utils/downloader.js";
 import { spawn } from "node:child_process";
 
 function makeServerCreator(serverPath: string, moduleUrl: string): Promise<ExitCode> {

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import AdmZip from "adm-zip";
 import { Server } from "./server.js";
-import { ExitCode } from "../../../common/error-code.js";
-import { download } from "../../utils/downloader.js";
+import { ExitCode } from "../../common/error-code.js";
+import { download } from "../utils/downloader.js";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
