@@ -3,11 +3,15 @@ import { promisify } from 'util';
 import sevenZip from '7zip-bin';
 import { ExitCode } from "../../common/error-code.js";
 import { Archiver } from './archiver.js';
+import { makePinoLogger } from '../../logger/pino-logger.js';
+
+const logger = makePinoLogger();
 
 const execFileAsync = promisify(execFile);
 
 export function makeSevenZipArchiver(): Archiver {
   return {
+    extension: '7z',
     archive: archive,
   }
 }
@@ -19,16 +23,16 @@ export function makeSevenZipArchiver(): Archiver {
  * @param outputPath 圧縮ファイルの配置先パス（.7z）
  */
 async function archive(sourceDir: string, outputPath: string): Promise<ExitCode> {
-  console.log(`${(new Date()).toLocaleTimeString("ja-JP")} [start archive]:archive:${sourceDir}, outputPath:${outputPath}`)
+  logger.info(`[archive]start archive:${sourceDir}, outputPath:${outputPath}`)
   const ARCHIVE_OPTIONS = ['a','-t7z','-mx=9','-mmt=on'];
   try{
     await execFileAsync(sevenZip.path7za, [...ARCHIVE_OPTIONS, outputPath, sourceDir]);
-    console.log(`${(new Date()).toLocaleTimeString("ja-JP")} [end archive]`)
+    logger.info(`[archive]end`)
   }catch{
-    console.error(`${(new Date()).toLocaleTimeString("ja-JP")} [archive]ERROR`)
+    logger.error(`[archive]error`)
     return Promise.resolve(ExitCode.ERROR)
   }
-  console.log(`${(new Date()).toLocaleTimeString("ja-JP")} [archive]Success`)
+  logger.info(`[archive]success`)
   return Promise.resolve(ExitCode.SUCCESS)
 }
 

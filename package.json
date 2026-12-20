@@ -8,8 +8,10 @@
   },
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js start",
-    "backup": "node dist/index.js backup"
+    "create-be": "node dist/index.js create test",
+    "create-java": "node dist/index.js create java",
+    "start": "node dist/index.js start test",
+    "backup": "node dist/index.js backup test"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
@@ -18,6 +20,7 @@
   "dependencies": {
     "7zip-bin": "^5.2.0",
     "adm-zip": "^0.6.1",
+    "pino": "^10.4.0",
     "yaml": "^2.9.1"
   }
 }
