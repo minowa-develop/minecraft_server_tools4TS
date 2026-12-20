@@ -1,5 +1,5 @@
 defaultServer: "test"
-serverPath: "/usr/local/minecraft_server_tools4RHEL/servers/"
+serversPath: "/usr/local/minecraft_server_tools4RHEL/servers/"
 backupPath: "/usr/local/minecraft_server_tools4RHEL/backup_data/"
 javaPath: "C:/Users/mihana/Downloads/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2/jdk-25.0.5.1+2/bin/java"
 archiveType: "zip"

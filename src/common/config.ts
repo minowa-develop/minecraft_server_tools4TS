@@ -6,7 +6,7 @@ const DEFAULT_CONFIG_PATH = `${process.cwd()}/config.yaml`;
 
 export interface Config{
   defaultServer: string;
-  serverPath: string;
+  serversPath: string;
   backupPath: string;
   javaPath: string | undefined;
   archiveType: ArchiveType;
