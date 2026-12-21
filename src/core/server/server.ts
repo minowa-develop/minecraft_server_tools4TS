@@ -33,6 +33,6 @@ export function makeServerArchver(server: Server, config: Config, archiver: Arch
   return {
     ...server,
     backupPath: `${config.backupPath}/${server.name}`,
-    archive: () => archiver.archive(`${config.backupPath}/${server.name}`, `${config.serversPath}/${server.name}-${getTimestamp()}.${archiver.extension}`),
+    archive: () => archiver.archive(`${server.serverPath}`, `${config.backupPath}/${server.name}-${getTimestamp()}.${archiver.extension}`),
   }
 }
